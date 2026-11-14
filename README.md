@@ -1,6 +1,7 @@
-# The Saddle Hand (`agency-poem-01`)
+# agency-poem-01 — Passive Voice
 
-Emits a lyric about releasing control so someone else can steer.
+Deterministic Node 22 stdlib entry for make.fun `agency-poem-01` (Round 2), writing 1..1,000 UTF-8 code points to `/output/entry.txt`.
 
-- Runtime: Node 22 standard library (`node:fs/promises`, `node:path`)
-- Output: `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`)
+```bash
+MAKEFUN_OUTPUT_DIR=./out node main.ts
+```

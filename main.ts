@@ -1,56 +1,67 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-type Section = { heading?: string; lines: string[] };
+interface VerseSection {
+  readonly lines: readonly string[];
+}
 
-const SECTIONS: Section[] = [
-  { heading: "The Saddle Hand", lines: [] },
+const SECTIONS: readonly VerseSection[] = [
   {
-    lines: [
-      "For three blocks my knuckles kept her level,",
-      "nudged an inch away from every curb,",
-      "catching the wobble before she felt the lean—",
-      "sure that caution was the same as care.",
-    ],
+    "lines": [
+      "Passive Voice"
+    ]
   },
   {
-    lines: [
-      "Even when the chain found its steady hum,",
-      "my fingers stayed hooked beneath the saddle's lip,",
-      "steadier for my own nerves than hers,",
-      "unready to trust a wheel I couldn't brake.",
-    ],
+    "lines": [
+      "I told the assistant what I saw on dock four:",
+      "the rusted pin, the oil slick by the ramp,",
+      "the foreman waving Tomas up the plank at two a.m."
+    ]
   },
   {
-    lines: [
-      "At the corner oak the bike pulled clear.",
-      "My open palm closed on nothing but warm air,",
-      "light as a pocket turned inside out—",
-      "watching her wobble once, correct, and climb",
-    ],
+    "lines": [
+      "In four seconds it returned a clean statement,",
+      "balanced, unassailable:",
+      "\"An operational variance occurred near bay four.\"",
+      "Nobody shouted. Nobody limped.",
+      "Every corner sanded down to keep my badge clean."
+    ]
   },
   {
-    lines: [
-      "the hill alone: not safer for my grip,",
-      "only free of it.",
-    ],
+    "lines": [
+      "Ready to submit, the prompt offered."
+    ]
   },
+  {
+    "lines": [
+      "I sat in my truck under the lot lamp,",
+      "thumb hovering above my own name.",
+      "If a smoother tongue tells what I saw,",
+      "I wasn't even standing on that dock."
+    ]
+  },
+  {
+    "lines": [
+      "I cleared the box and typed it slow on cracked glass—",
+      "two commas wrong, the serial number missing,",
+      "and Tomas's name spelled the way he spells it."
+    ]
+  }
 ];
 
-function formatText(): string {
-  const chunks = SECTIONS.map((s) => (s.heading ? s.heading : s.lines.join("\n")));
-  const poem = chunks.join("\n\n");
-  const cpLen = [...poem].length;
-  if (cpLen < 1 || cpLen > 1000) {
-    throw new RangeError(`Code points out of range: ${cpLen}`);
+function renderPoem(): string {
+  const body = SECTIONS.map((s) => s.lines.join("\n")).join("\n\n");
+  const codePoints = [...body].length;
+  if (codePoints < 1 || codePoints > 1000 || !body.trim()) {
+    throw new Error(`Invalid entry size: ${codePoints}`);
   }
-  return poem;
+  return body;
 }
 
-async function run(): Promise<void> {
-  const dir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-  await mkdir(dir, { recursive: true });
-  await writeFile(join(dir, "entry.txt"), Buffer.from(formatText(), "utf8"));
+async function main(): Promise<void> {
+  const dest = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+  await mkdir(dest, { recursive: true });
+  await writeFile(join(dest, "entry.txt"), Buffer.from(renderPoem(), "utf8"));
 }
 
-await run();
+await main();
